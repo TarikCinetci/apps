@@ -372,6 +372,23 @@
      links: [metin anahtarı, adres] — anahtar: support / privacy / website      */
   const apps = [
     {
+      name: "Soccer Crew",
+      localizedName: { tr: "Halı Saha Ekibim" },
+      accent: "#4ade80",
+      icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/9e/19/e69e1977-c015-3d1e-7642-2d3b6f44e9ff/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+      store: "6842712128",
+      platforms: ["iPhone", "iPad"],
+      tag:  { tr: "Spor", en: "Sports", ja: "スポーツ", ko: "스포츠", zh: "体育" },
+      desc: {
+        tr: "Haftalık halı saha maçlarını tek yerde düzenle. Kadronu kur, oyuncu kartlarını ve lig sıralamasını takip et; maç detaylarıyla saha ücretlerini kolayca yönet.",
+        en: "Plan weekly matches with Soccer Crew. Build your lineup, follow player cards and league standings, and keep match details and pitch fees organized.",
+        ja: "Soccer Crewで毎週のサッカーを計画。メンバーを編成し、選手カードやリーグ順位を確認して、試合情報やコート代をまとめて管理できます。",
+        ko: "Soccer Crew로 매주 축구 경기를 계획하세요. 라인업을 구성하고 선수 카드와 리그 순위를 확인하며 경기 정보와 경기장 비용을 정리할 수 있어요.",
+        zh: "使用 Soccer Crew 规划每周足球赛，安排阵容、查看球员卡与联赛排名，并集中管理比赛信息和场地费用。"
+      },
+      links: [["support", "https://tarikcinetci.github.io/soccer-crew-site/destek"], ["privacy", "https://tarikcinetci.github.io/soccer-crew-site/gizlilik"]]
+    },
+    {
       name: "BloomTask",
       accent: "#f08aa8",
       icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/55/62/e0/5562e006-d23b-cf3d-7947-eee3b50226df/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
@@ -503,8 +520,8 @@
     grid.innerHTML = apps.map(a => `
       <article class="app in" style="--accent:${esc(a.accent)}">
         <div class="app-head">
-          <img src="${esc(a.icon)}" alt="${esc(a.name)} ${esc(t.icon)}" loading="lazy" width="72" height="72">
-          <div><h3>${esc(a.name)}</h3><span class="tag">${esc(a.tag[lang] || a.tag.en)}</span></div>
+          <img src="${esc(a.icon)}" alt="${esc(a.localizedName?.[lang] || a.name)} ${esc(t.icon)}" loading="lazy" width="72" height="72">
+          <div><h3>${esc(a.localizedName?.[lang] || a.name)}</h3><span class="tag">${esc(a.tag[lang] || a.tag.en)}</span></div>
         </div>
         <p class="desc">${esc(a.desc[lang] || a.desc.en)}</p>
         <div class="platforms">${a.platforms.map(p => `<span>${esc(p)}</span>`).join("")}</div>
